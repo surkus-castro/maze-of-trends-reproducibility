@@ -15,8 +15,13 @@ distinct fixed random seeds.
 
 ## Data
 
-- [Original cascade replicates (CSV)](MoT-cascade-replicates.csv)
-- [Paired comparison replicates (CSV)](MoT-evidence-revision-replicates.csv)
+Each row is preserved from its original simulation run. The CSV files are
+partitioned by the generating gain scenario.
+
+| Study | Separated gains | Close gains | Tied gains | Rows per file |
+| --- | --- | --- | --- | ---: |
+| Original cascade | [CSV](MoT-cascade-replicates-separated.csv) | [CSV](MoT-cascade-replicates-close.csv) | [CSV](MoT-cascade-replicates-tie.csv) | 12,000 |
+| Paired comparison | [CSV](MoT-evidence-revision-replicates-separated.csv) | [CSV](MoT-evidence-revision-replicates-close.csv) | [CSV](MoT-evidence-revision-replicates-tie.csv) | 20,000 |
 
 ## Results
 
@@ -35,7 +40,13 @@ Run the experiments in separate directories:
     python MoT-instrumented-cascade.py --output-dir reproduced/initial
     python MoT-evidence-revision-study.py --output-dir reproduced/comparison
 
-Both scripts write plain CSV and JSON results. The comparison includes 30 design cells with 1,000 replicates per cell and evaluates
+Both scripts write plain CSV and JSON results. To regenerate the published CSV
+partitions:
+
+    python split_replicates.py reproduced/initial/MoT-cascade-replicates.csv reproduced/initial
+    python split_replicates.py reproduced/comparison/MoT-evidence-revision-replicates.csv reproduced/comparison
+
+The comparison includes 30 design cells with 1,000 replicates per cell and evaluates
 two estimators on the same data within a cell. The instrument layouts contain stages
 numbered 1 through 3. A blank measurement field marks an uninstrumented stage.
 Ranks are strict P1 > P3 or P1 < P3, unresolved, or no candidate. Strict ranks when

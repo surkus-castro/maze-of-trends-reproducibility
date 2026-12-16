@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this version when using the reproducibility materials."
+title: "Maze of Trends reproducibility materials"
+type: software
+version: "v1.06"
+authors:
+  - family-names: "Surkus-Castro"
+    given-names: "Alexandre"
+repository-code: "https://github.com/surkus-castro/maze-of-trends-reproducibility"
