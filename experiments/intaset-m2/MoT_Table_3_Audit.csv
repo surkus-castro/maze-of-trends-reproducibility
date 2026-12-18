@@ -1,0 +1,3 @@
+evidence_version,terminal_pulses,replicate,estimated_h1,estimated_h2,estimated_h3,terminal_only_trend_forecast,recomputed_probability,terminal_forecast_percent
+Mislabeled,64,1,1.49803317758,0.665871868704,0.0820952729036,0.697140948808,0.697140948808,69.714
+Corrected,64,1,1.49803317758,0.665871868704,0.0820952729036,0.697140948808,0.697140948808,69.714
